@@ -485,7 +485,7 @@ a:hover { text-decoration: underline; }
 .calendar { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
 .cal-head {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   background: var(--paper);
   border-bottom: 1px solid var(--border);
 }
@@ -498,7 +498,7 @@ a:hover { text-decoration: underline; }
   color: var(--muted);
   text-align: left;
 }
-.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
 .cal-cell {
   min-height: 104px;
   border-right: 1px solid var(--border);
@@ -507,6 +507,7 @@ a:hover { text-decoration: underline; }
   display: flex;
   flex-direction: column;
   gap: 4px;
+  min-width: 0;
 }
 .cal-grid .cal-cell:nth-child(7n) { border-right: none; }
 .cal-cell.is-out { background: #fafbfb; }
@@ -524,9 +525,8 @@ a:hover { text-decoration: underline; }
   border-radius: 5px;
   background: var(--en_curso-bg);
   color: var(--en_curso);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .cal-event:hover { text-decoration: none; filter: brightness(0.97); }
 .cal-event.is-allday { background: var(--hecha-bg); color: var(--hecha); }
@@ -556,7 +556,7 @@ a:hover { text-decoration: underline; }
 
 @media (max-width: 640px) {
   .cal-cell { min-height: 72px; padding: 4px; }
-  .cal-event { font-size: 0; padding: 4px; }
+  .cal-event { font-size: 0; padding: 4px; white-space: nowrap; overflow: hidden; }
   .cal-event b { font-size: 0; }
   .cal-event::before { content: "●"; font-size: 11px; }
   .cal-head span { font-size: 10px; padding: 7px 4px; }
